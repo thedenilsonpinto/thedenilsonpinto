@@ -1,0 +1,47 @@
+                              DENILSON PINTO B
+            AI Engineer — Machine Learning — LLM Engineer — Generative AI
+                    [phone withheld] # thedenilsonpinto@gmail.com ï LinkedIn § GitHub
+
+Summary
+AI Data Science undergraduate (Final Year, 2027) with experience building AI applications using Python, NLP, ML
+and Generative AI.
+
+Skills
+Python, SQL, Machine Learning, NLP, Generative AI, LLMs, Pandas, NumPy, Streamlit, NLTK, Git, GitHub,
+Gemini API, Power BI.
+
+Experience
+
+ CodeOrbit                                                                                                2026
+ AI Intern                                                               Artificial Intelligence & Data Science
+
+ Cognifyz Technologies                                                                                   2026
+ Software Development Intern                                                                           Remote
+
+ SaiKet Systems                                                                                          2026
+ Data Science Intern                                                                                   Remote
+
+Projects
+
+ Smart AI Resume Analyzer                                                                                 2026
+  – ATS Resume Analyzer using NLP and Gemini API.
+ AI Cyber Detective                                                                                       2026
+  – Phishing URL Detection and Scam Classification.
+ AI Smart Interview Guide                                                                                 2026
+  – AI Interview Platform with Speech Recognition.
+
+Education
+
+ B.Tech Artificial Intelligence & Data Science                                                     2024–2027
+ CSI College of Engineering                                                                             Ketti
+
+ Diploma in Computer Engineering                                                                   2021–2024
+                                                                                                         80%
+
+Certifications
+   • Prompt Engineering Certification
+   • Cloud Computing Internship Certificate
+   • CodeOrbit Internship in Artificial Intelligence & Data Science
+   • Cognifyz Technologies Internship in Software Development
+   • SaiKet Systems Internship in Data Science
+

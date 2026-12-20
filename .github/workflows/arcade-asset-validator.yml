@@ -1,0 +1,43 @@
+# Arcade Asset Validator: read-only checks on every push and pull request.
+# SVG syntax and safety, GIF/WebP/PNG decoding and size budget, banner dimensions, README references
+# and anchors, README fingerprint, resume facts, workflow configuration and Python syntax.
+# It never commits and has no write permission.
+name: Arcade Asset Validator
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install checker dependencies
+        run: pip install pillow pyyaml
+
+      - name: Validate assets, README, resume facts and workflows
+        run: python scripts/validate_assets.py --json validation-report.json
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-report
+          path: validation-report.json
+          if-no-files-found: ignore

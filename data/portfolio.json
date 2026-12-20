@@ -1,0 +1,121 @@
+{
+  "_comment": "Single source of truth for every professional fact shown in the README and the SVG panels. 'source' says where each fact comes from: RESUME = Denilson_Pinto_Resume_Real.pdf (primary source), REPO = verified against the public repository code/README, BRIEF = the owner's own project brief / previous README, CONFIG = the README config block. Nothing here is invented.",
+  "profile": {
+    "name": "DENILSON PINTO B",
+    "github_user": "thedenilsonpinto",
+    "title": "AI Engineer",
+    "title_line": "AI Engineer · Machine Learning · LLM Engineer · Generative AI",
+    "title_source": "RESUME (header line: AI Engineer — Machine Learning — LLM Engineer — Generative AI)",
+    "tagline": "DISCIPLINE. INTELLIGENCE. INNOVATION.",
+    "summary": "AI Data Science undergraduate (Final Year, 2027) with experience building AI applications using Python, NLP, ML and Generative AI.",
+    "summary_source": "RESUME",
+    "status": "B.Tech AI & Data Science · Final Year (2027)",
+    "featured": "FlashDrop · final-year project · in development",
+    "email": "thedenilsonpinto@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/b-denilsonpinto",
+    "github": "https://github.com/thedenilsonpinto",
+    "links_source": "RESUME (link annotations on the PDF)",
+    "phone_on_resume": "withheld from the public README on purpose (privacy); see docs/RESUME_VERIFICATION.md"
+  },
+  "skills": {
+    "_source": "RESUME skills section. Listed exactly; no levels, percentages or rankings.",
+    "categories": [
+      {"name": "Programming Languages", "items": ["Python", "SQL"]},
+      {"name": "AI, ML and LLMs", "items": ["Machine Learning", "NLP", "Generative AI", "LLMs", "Gemini API", "NLTK"]},
+      {"name": "Data Science", "items": ["Pandas", "NumPy", "Power BI"]},
+      {"name": "Application Development", "items": ["Streamlit"]},
+      {"name": "Developer Tools", "items": ["Git", "GitHub"]}
+    ],
+    "not_listed_on_resume": ["Deep Learning", "Computer Vision", "Databases other than SQL", "Cloud and Deployment tools", "TensorFlow", "PyTorch", "Scikit-learn", "OpenCV", "Keras", "Flutter", "Dart", "JavaScript", "HTML", "CSS", "Node.js", "MongoDB", "MySQL", "Firebase", "Matplotlib", "Excel", "VS Code", "Jupyter", "Linux"]
+  },
+  "experience": [
+    {"org": "CodeOrbit", "role": "AI Intern", "field": "Artificial Intelligence & Data Science", "year": "2026", "mode": "", "source": "RESUME"},
+    {"org": "Cognifyz Technologies", "role": "Software Development Intern", "field": "Software Development", "year": "2026", "mode": "Remote", "source": "RESUME"},
+    {"org": "SaiKet Systems", "role": "Data Science Intern", "field": "Data Science", "year": "2026", "mode": "Remote", "source": "RESUME"}
+  ],
+  "education": [
+    {"degree": "B.Tech Artificial Intelligence & Data Science", "institution": "CSI College of Engineering, Ketti", "years": "2024 – 2027", "status": "Final year (expected 2027)", "source": "RESUME"},
+    {"degree": "Diploma in Computer Engineering", "institution": "", "years": "2021 – 2024", "status": "Completed · 80%", "source": "RESUME"}
+  ],
+  "certifications": [
+    {"name": "Prompt Engineering Certification", "issuer": "", "source": "RESUME"},
+    {"name": "Cloud Computing Internship Certificate", "issuer": "", "source": "RESUME"},
+    {"name": "Internship in Artificial Intelligence & Data Science", "issuer": "CodeOrbit", "source": "RESUME"},
+    {"name": "Internship in Software Development", "issuer": "Cognifyz Technologies", "source": "RESUME"},
+    {"name": "Internship in Data Science", "issuer": "SaiKet Systems", "source": "RESUME"}
+  ],
+  "flashdrop": {
+    "name": "FlashDrop",
+    "full_name": "FlashDrop — AI-Powered Cross-Platform File Sharing & Smart Collaboration Platform",
+    "status": "In development · final-year project",
+    "source": "BRIEF + previous README (not on the resume; flagged in docs/RESUME_VERIFICATION.md)",
+    "summary": "A cross-platform file-sharing and collaboration platform designed to simplify wireless file transfers between devices through a secure and intelligent ecosystem.",
+    "platforms": ["Android", "Windows", "iOS", "macOS"],
+    "modules": [
+      {"name": "FlashHub", "desc": "Central dashboard and device management"},
+      {"name": "FlashSend", "desc": "High-speed wireless file sharing"},
+      {"name": "FlashReceive", "desc": "Secure file reception"},
+      {"name": "FlashGroup", "desc": "Multi-device group file sharing"},
+      {"name": "FlashCloud", "desc": "Cloud-based file transfer"},
+      {"name": "FlashAI", "desc": "Intelligent AI-powered assistant"}
+    ],
+    "planned_features": ["High-speed wireless file transfers", "QR-based device pairing", "Local network and cloud-based sharing", "Secure and encrypted communication", "Multi-device collaboration", "AI-powered assistance", "Cross-platform compatibility"],
+    "planned_stack": ["Flutter", "Dart", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Python"]
+  },
+  "projects": [
+    {
+      "key": "resume-analyzer", "name": "Smart AI Resume Analyzer Pro", "repo": "Smart-AI-Resume-Analyzer-Pro",
+      "resume": true, "resume_line": "Smart AI Resume Analyzer — ATS Resume Analyzer using NLP and Gemini API (2026)",
+      "domain": "Career technology · Resume analysis",
+      "desc": "ATS-style resume analyser that scores a resume, detects skills and gaps, matches a job description and generates a PDF report.",
+      "stack": ["Python", "Streamlit", "PyPDF2", "NumPy", "Matplotlib", "ReportLab"], "stack_source": "REPO requirements.txt + imports",
+      "status": "Completed", "demo": "https://smart-ai-resume-analyzer-pro-thedenilsonpinto.streamlit.app/",
+      "note": "Resume says 'NLP and Gemini API'; the repository code is rule-based (regex/keyword scoring) and uses neither Gemini nor an NLP library. Card follows the code. See docs/RESUME_VERIFICATION.md."
+    },
+    {
+      "key": "cyber-detective", "name": "AI Cyber Detective", "repo": "AI-Cyber-Detective",
+      "resume": true, "resume_line": "AI Cyber Detective — Phishing URL Detection and Scam Classification (2026)",
+      "domain": "Cybersecurity · Scam classification",
+      "desc": "Scam-message investigation tool: classifies suspicious text (phishing, fake job, OTP theft, investment, lottery, tech-support scams), explains the threat with Gemini and exports a PDF report.",
+      "stack": ["Python", "Streamlit", "Gemini API", "Matplotlib", "ReportLab"], "stack_source": "REPO requirements.txt + detective_engine.py",
+      "status": "Completed", "demo": "https://ai-cyber-detective-thedenilsonpinto.streamlit.app/",
+      "note": "Resume says 'Phishing URL Detection'; the repository analyses pasted message text rather than URLs. Described as scam-message classification."
+    },
+    {
+      "key": "interview-guide", "name": "AI Smart Interview Guide", "repo": "AI-Smart-Interview-Guide",
+      "resume": true, "resume_line": "AI Smart Interview Guide — AI Interview Platform with Speech Recognition (2026)",
+      "domain": "Generative AI · Interview preparation",
+      "desc": "AI interview simulator: resume-based questions, voice interviewer, speech-to-text answers, Gemini feedback and a PDF report.",
+      "stack": ["Python", "Streamlit", "Gemini API", "edge-tts", "Plotly", "ReportLab"], "stack_source": "REPO requirements.txt + imports",
+      "status": "Completed", "demo": "",
+      "note": ""
+    },
+    {
+      "key": "ai-vision", "name": "AI Vision Pro", "repo": "AI-Vision-Pro",
+      "resume": false, "resume_line": "",
+      "domain": "Computer vision · Image classification",
+      "desc": "Image-classification web app: upload a picture and get the top-3 ImageNet predictions from a pretrained MobileNetV2 model.",
+      "stack": ["Python", "TensorFlow", "MobileNetV2", "Streamlit", "NumPy", "Pillow"], "stack_source": "REPO requirements.txt + app.py",
+      "status": "Completed", "demo": "",
+      "note": "Not listed on the resume; verified from the public repository."
+    },
+    {
+      "key": "chatbot", "name": "CodeOrbit Rule-Based Chatbot", "repo": "CodeOrbit-Rule-Based-Chatbot",
+      "resume": false, "resume_line": "",
+      "domain": "Conversational systems · Internship project",
+      "desc": "Rule-based chatbot with chat history, date/time answers and short Python/AI/ML/DL explanations, built during the CodeOrbit AI internship.",
+      "stack": ["Python", "Streamlit"], "stack_source": "REPO requirements.txt + app.py",
+      "status": "Completed", "demo": "",
+      "note": "Not listed on the resume as a project; linked to the CodeOrbit internship in the repository README."
+    },
+    {
+      "key": "technova", "name": "TechNova 2K26", "repo": "iste.csice.edu.in",
+      "resume": false, "resume_line": "",
+      "domain": "Web development · Event website",
+      "desc": "Website for the TECHNOVA 2K26 national-level inter-college symposium (ISTE Student Chapter, CSI College of Engineering, Ketti).",
+      "stack": ["HTML", "CSS", "JavaScript", "GitHub Pages"], "stack_source": "REPO file listing",
+      "status": "Live", "demo": "https://thedenilsonpinto.github.io/iste.csice.edu.in/",
+      "note": "Web project, not AI. Not listed on the resume."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+# Himalayan Arcade Builder: rebuilds the README and the generated artwork.
+#
+#   push (README.md, data/portfolio.json or the README generator changed)
+#       cheap path: regenerate project art + FlashDrop module board + README (seconds)
+#   manual run, "rebuild_assets" (default on)
+#       regenerate every SVG panel, sprite and environment preview
+#   manual run, "rebuild_animations" (default off)
+#       re-render the WebP animation library (several minutes; never scheduled)
+#
+# Safety:
+#   * Never runs on a schedule. The only scheduled workflow is GitHub Pulse.
+#   * Skips runs started by github-actions[bot] and commits with [skip ci], so it cannot trigger itself.
+#   * scripts/generate_readme.py refuses to overwrite a README that was edited by hand or was not
+#     written by the generator; in that case README.generated.md is uploaded as a build artifact
+#     and nothing is committed for it.
+#   * Everything is validated (scripts/validate_assets.py) before anything is committed.
+name: Himalayan Arcade Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild_assets:
+        description: "Regenerate all SVG panels, sprites and environment previews"
+        type: boolean
+        default: true
+      rebuild_animations:
+        description: "Re-render the WebP animations (slow)"
+        type: boolean
+        default: false
+      animation_keys:
+        description: "Optional animation keys, space separated (empty = all). Example: 01-idle 13-night-watch"
+        type: string
+        default: ""
+  push:
+    branches: [main, master]
+    paths:
+      - "README.md"
+      - "data/portfolio.json"
+      - "scripts/generate_readme.py"
+      - "scripts/arcade/config.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-commits
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install image libraries
+        run: pip install -r requirements.txt
+
+      - name: Regenerate all static assets (manual, rebuild_assets)
+        if: github.event_name == 'workflow_dispatch' && inputs.rebuild_assets
+        run: python scripts/generate_assets.py
+
+      - name: Regenerate project art and FlashDrop module board (cheap path)
+        if: github.event_name == 'push' || !inputs.rebuild_assets
+        run: python scripts/generate_assets.py --only projects icons
+
+      - name: Re-render animations (manual, rebuild_animations)
+        if: github.event_name == 'workflow_dispatch' && inputs.rebuild_animations
+        env:
+          KEYS: ${{ inputs.animation_keys }}
+        run: |
+          if [ -n "$KEYS" ]; then python scripts/generate_animations.py --only $KEYS; else python scripts/generate_animations.py; fi
+
+      - name: Rebuild README.md and docs
+        run: python scripts/generate_readme.py
+
+      - name: Validate before committing
+        run: python scripts/validate_assets.py
+
+      - name: Keep README.generated.md for review when README.md was protected
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: readme-generated
+          path: README.generated.md
+          if-no-files-found: ignore
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs assets
+          if git diff --staged --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "arcade builder: regenerate README and assets [skip ci]"
+          git pull --rebase --autostash
+          git push
